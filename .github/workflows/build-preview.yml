@@ -79,7 +79,7 @@ jobs:
           run-id: ${{ inputs.run-id }}
           repository: ${{ github.repository }}
           github-token: ${{ github.token }}
-          path: . # the artifact keeps its top-level public/, so this restores ./public
+          path: public # the artifact keeps its top-level public/, so this restores ./public
 
       - name: Deploy preview
         uses: rossjrw/pr-preview-action@v1
