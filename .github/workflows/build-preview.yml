@@ -1,0 +1,94 @@
+name: Deploy PR preview from artifact
+
+on:
+  # Apply a preview on demand, from the Actions tab, in place of the pull request events
+  workflow_dispatch:
+    inputs:
+      pr-number:
+        description: Number of the pull request the preview belongs to
+        required: true
+        type: string
+      change-type:
+        description: Kind of change to apply, as the pull request event would have carried it
+        required: true
+        type: choice
+        default: synchronize
+        options:
+          - opened
+          - reopened
+          - synchronize
+          - closed
+      run-id:
+        description: >-
+          Id of the "Build PR previews" run that uploaded the artifact to deploy.
+          Needed for every change type but "closed", which only removes.
+        required: false
+        type: string
+        default: ""
+
+concurrency:
+  group: build-preview-${{ inputs.pr-number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-preview:
+    name: Preview of PR ${{ inputs.pr-number }} (${{ inputs.change-type }})
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write # pr-preview-action commits to the pages branch
+      pull-requests: write # pr-preview-action comments the link on the PR
+
+    env:
+      DEPLOY: ${{ contains(fromJSON('["opened", "reopened", "synchronize"]'), inputs.change-type) }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Refuse to deploy without the run that built the artifact
+        if: env.DEPLOY == 'true'
+        env:
+          RUN_ID: ${{ inputs.run-id }}
+        run: |
+          if [ -z "$RUN_ID" ]; then
+            echo "No run-id given: there is no artifact to download." >&2
+            exit 1
+          fi
+
+      - name: Get URL of pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        id: url
+        run: |
+          {
+            echo "URL<<EOF"
+            gh api "repos/$GITHUB_REPOSITORY/pages" --jq ".html_url" | sed 's,/*$,,'
+            echo EOF
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Download preview artifact
+        if: env.DEPLOY == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          # Not part of the run that produced the artifact, so it has to be addressed by name and run
+          name: preview-pr-${{ inputs.pr-number }}
+          run-id: ${{ inputs.run-id }}
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: . # the artifact keeps its top-level public/, so this restores ./public
+
+      - name: Deploy preview
+        uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: ./public/
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview
+          pr-number: ${{ inputs.pr-number }}
+          action: ${{ env.DEPLOY == 'true' && 'deploy' || 'remove' }} # 'auto' would ignore this event
+          pages-base-url: ${{ steps.url.outputs.URL }}
+          deploy-commit-message: Deploy preview for PR ${{ inputs.pr-number }} 🛫
+          remove-commit-message: Remove preview for PR ${{ inputs.pr-number }} 🛬
