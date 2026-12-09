@@ -93,7 +93,7 @@ jobs:
 
       - name: Download preview artifact
         if: env.DEPLOY == 'true'
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           # Not part of the run that produced the artifact, so it has to be addressed by name and run
           name: preview-pr-${{ inputs.pr-number }}
