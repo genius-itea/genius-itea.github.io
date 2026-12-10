@@ -44,6 +44,8 @@ jobs:
     env:
       DEPLOY: ${{ contains(fromJSON('["opened", "reopened", "synchronize"]'), inputs.change-type) }}
 
+    environment: deployment-gh-pages
+
     steps:
       - name: Checkout
         uses: actions/checkout@v7
