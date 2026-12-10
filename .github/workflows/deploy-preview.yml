@@ -27,20 +27,19 @@ on:
         default: ""
 
 concurrency:
-  group: build-preview-${{ inputs.pr-number }}
+  group: deploy-preview-${{ inputs.pr-number }}
   cancel-in-progress: true
 
+# The default token stays read-only: it only reads the Pages settings and the artifact of
+# the build run. Every write goes through the GitHub App installation token below.
 permissions:
   contents: read
+  actions: read # to read the artifact of the build run
 
 jobs:
-  build-preview:
+  deploy-preview:
     name: Preview of PR ${{ inputs.pr-number }} (${{ inputs.change-type }})
     runs-on: ubuntu-latest
-
-    permissions:
-      contents: write # pr-preview-action commits to the pages branch
-      pull-requests: write # pr-preview-action comments the link on the PR
 
     env:
       DEPLOY: ${{ contains(fromJSON('["opened", "reopened", "synchronize"]'), inputs.change-type) }}
@@ -48,6 +47,18 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false # the default token never pushes to the pages branch
+
+      - name: Create an installation token for the Pages repository
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.DEPLOY_GH_PAGES_CLIENT }}
+          private-key: ${{ secrets.DEPLOY_GH_PAGES_KEY }}
+          # Narrow the installation token to what the deployment actually needs
+          permission-contents: write # pr-preview-action commits to the pages branch
+          permission-pull-requests: write # pr-preview-action comments the link on the PR
 
       - name: Refuse to deploy without the run that built the artifact
         if: env.DEPLOY == 'true'
@@ -84,6 +95,7 @@ jobs:
       - name: Deploy preview
         uses: rossjrw/pr-preview-action@v1
         with:
+          token: ${{ steps.app-token.outputs.token }}
           source-dir: ./public/
           preview-branch: gh-pages
           umbrella-dir: pr-preview
