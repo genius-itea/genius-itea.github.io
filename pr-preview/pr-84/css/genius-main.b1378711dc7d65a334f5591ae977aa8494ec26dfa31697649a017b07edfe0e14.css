@@ -5,12 +5,12 @@
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
-  justify-content: space-evenly;
-  row-gap: 75px;
+  justify-content: flex-start;
+  row-gap: 40px;
   column-gap: 40px;
 }
 .partners-list .partner-list-per-country .partner {
-  flex: 30% 0 0;
+  flex: 0 0 calc(25% - 30px);
   display: flex;
   flex-direction: column;
   justify-content: start;
@@ -19,7 +19,7 @@
 }
 .partners-list .partner-list-per-country .partner .image {
   flex: auto 0 0;
-  width: 50%;
+  width: 70%;
   vertical-align: middle;
   display: flex;
   flex-direction: column;
@@ -46,7 +46,16 @@
 .partners-list .partner-list-per-country .partner .title {
   font-size: larger;
 }
+.partners-list .partner-list-per-country .partner .role {
+  font-size: smaller;
+  color: #777;
+}
 
+@media (max-width: 768px) {
+  .partners-list .partner-list-per-country .partner {
+    flex: 0 0 calc(50% - 20px);
+  }
+}
 .funding-agency {
   display: flex;
   gap: 15px;
