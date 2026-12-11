@@ -145,9 +145,9 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Leave a sticky comment on the pull request
-        uses: marocchino/sticky-pull-request-comment@v2
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
           header: pr-preview
-          number_force: ${{ inputs.pr-number }} # without it the step skips: this is no pull_request event
+          number: ${{ inputs.pr-number }} # without it the step skips: this is no pull_request event
           message: ${{ steps.comment.outputs.content }}
