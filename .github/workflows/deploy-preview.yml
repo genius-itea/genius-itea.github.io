@@ -1,0 +1,153 @@
+name: Deploy PR preview from artifact
+
+on:
+  # Apply a preview on demand, from the Actions tab, in place of the pull request events
+  workflow_dispatch:
+    inputs:
+      pr-number:
+        description: Number of the pull request the preview belongs to
+        required: true
+        type: string
+      change-type:
+        description: Kind of change to apply, as the pull request event would have carried it
+        required: true
+        type: choice
+        default: synchronize
+        options:
+          - opened
+          - reopened
+          - synchronize
+          - closed
+      run-id:
+        description: >-
+          Id of the "Build PR previews" run that uploaded the artifact to deploy.
+          Needed for every change type but "closed", which only removes.
+        required: false
+        type: string
+        default: ""
+
+concurrency:
+  group: deploy-preview-${{ inputs.pr-number }}
+  cancel-in-progress: true
+
+# The default token stays read-only: it only reads the Pages settings and the artifact of
+# the build run. Every write goes through the GitHub App installation token below.
+permissions:
+  contents: read
+  actions: read # to read the artifact of the build run
+
+jobs:
+  deploy-preview:
+    name: Preview of PR ${{ inputs.pr-number }} (${{ inputs.change-type }})
+    runs-on: ubuntu-latest
+
+    env:
+      DEPLOY: ${{ contains(fromJSON('["opened", "reopened", "synchronize"]'), inputs.change-type) }}
+
+    environment: deployment-gh-pages
+
+    # What the deployment produced, for whoever triggered this workflow
+    outputs:
+      deployment-action: ${{ steps.deploy.outputs.deployment-action }}
+      preview-url: ${{ steps.deploy.outputs.preview-url }}
+      deployed-commit-sha: ${{ steps.deploy.outputs.deployed-commit-sha }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false # the default token never pushes to the pages branch
+
+      - name: Create an installation token for the Pages repository
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.DEPLOY_GH_PAGES_CLIENT }}
+          private-key: ${{ secrets.DEPLOY_GH_PAGES_KEY }}
+          # Narrow the installation token to what the deployment actually needs
+          permission-contents: write # the deploy commits to the pages branch
+          permission-pull-requests: write # the sticky comment below is posted on the PR
+
+      - name: Refuse to deploy without the run that built the artifact
+        if: env.DEPLOY == 'true'
+        env:
+          RUN_ID: ${{ inputs.run-id }}
+        run: |
+          if [ -z "$RUN_ID" ]; then
+            echo "No run-id given: there is no artifact to download." >&2
+            exit 1
+          fi
+
+      - name: Get URL of pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        id: url
+        run: |
+          {
+            echo "URL<<EOF"
+            # The scheme is stripped on purpose: the action builds its preview URL as
+            # https://$pages-base-url/<path>, so a scheme here would end up doubled.
+            gh api "repos/$GITHUB_REPOSITORY/pages" --jq ".html_url" | sed -e 's,^https://,,' -e 's,/*$,,'
+            echo EOF
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Download preview artifact
+        if: env.DEPLOY == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          # Not part of the run that produced the artifact, so it has to be addressed by name and run
+          name: preview-pr-${{ inputs.pr-number }}
+          run-id: ${{ inputs.run-id }}
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: public # the artifact keeps its top-level public/, so this restores ./public
+
+      # https://github.com/rossjrw/pr-preview-action/issues/146 : the action's own comment
+      # step never fires outside a pull_request event, because it does not forward the PR
+      # number to marocchino/sticky-pull-request-comment. Its comment is switched off and
+      # reproduced below.
+      - name: Deploy preview
+        id: deploy
+        uses: rossjrw/pr-preview-action@v1
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          source-dir: ./public/
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview
+          pr-number: ${{ inputs.pr-number }}
+          action: ${{ env.DEPLOY == 'true' && 'deploy' || 'remove' }} # 'auto' would ignore this event
+          pages-base-url: ${{ steps.url.outputs.URL }}
+          comment: false # see the comment steps below
+          deploy-commit-message: Deploy preview for PR ${{ inputs.pr-number }} 🛫
+          remove-commit-message: Remove preview for PR ${{ inputs.pr-number }} 🛬
+
+      - name: Compose the comment
+        id: comment
+        env:
+          QR_PROVIDER: https://qr.rossjrw.com/?color.dark=0d1117&url=
+          ACTION_REPO: rossjrw/pr-preview-action
+          ACTION_VERSION: ${{ steps.deploy.outputs.action-version }}
+          ACTION_TIME: ${{ steps.deploy.outputs.action-start-time }}
+          PREVIEW_URL: ${{ steps.deploy.outputs.preview-url }}
+          PREVIEW_BRANCH: gh-pages
+        run: |
+          {
+            echo "content<<COMMENT"
+            printf '[PR Preview Action](https://github.com/%s) %s\n:---:\n' "$ACTION_REPO" "$ACTION_VERSION"
+            if [ "$DEPLOY" = "true" ]; then
+              printf '| <p><img src="%s%s" height="100" align="right" alt="QR code for preview link"></p> :rocket: View preview at <br> %s <br><br>\n' "$QR_PROVIDER" "$PREVIEW_URL" "$PREVIEW_URL"
+              printf '| <h6>Built to branch [`%s`](https://github.com/%s/tree/%s) at %s. <br> Preview will be ready when the [GitHub Pages deployment](https://github.com/%s/deployments) is complete. <br><br> </h6>\n' "$PREVIEW_BRANCH" "$GITHUB_REPOSITORY" "$PREVIEW_BRANCH" "$ACTION_TIME" "$GITHUB_REPOSITORY"
+            else
+              echo 'Preview removed because the pull request was closed.'
+              echo "$ACTION_TIME"
+            fi
+            echo COMMENT
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Leave a sticky comment on the pull request
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          header: pr-preview
+          number_force: ${{ inputs.pr-number }} # without it the step skips: this is no pull_request event
+          message: ${{ steps.comment.outputs.content }}

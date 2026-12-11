@@ -1,4 +1,4 @@
-name: Deploy PR previews
+name: Build PR previews
 
 on:
   pull_request:
@@ -14,18 +14,23 @@ concurrency:
 
 jobs:
   deploy-preview:
-    name: Deploy preview of PR
+    name: Build preview of PR
     runs-on: ubuntu-latest
 
     permissions:
-      contents: write
-      pull-requests: write
-    
+      contents: read # upload-artifact needs no extra scope
+      actions: write # to dispatch the deploy workflow below
+
+    env:
+      # Only while the PR is open is there something to build and upload
+      DEPLOY: ${{ github.event.action != 'closed' }}
+
     steps:
       - name: Checkout
         uses: actions/checkout@v7
     
       - name: Get URL of pages
+        if: env.DEPLOY == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         id: url
@@ -37,11 +42,11 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Install the dependencies
-        if: github.event.action != 'closed' # You might want to skip the build if the PR has been closed
+        if: env.DEPLOY == 'true'
         run: npm ci
 
       - name: Build preview
-        if: github.event.action != 'closed' # You might want to skip the build if the PR has been closed
+        if: env.DEPLOY == 'true'
         run: |
           echo "Using base URL ${{ steps.url.outputs.URL }}"
           npm run build -- \
@@ -49,13 +54,31 @@ jobs:
             --baseURL "${{ steps.url.outputs.URL }}/pr-preview/pr-${{ github.event.number }}"
 
       - name: Drop .nojekyll for previews
-        if: github.event.action != 'closed' # You might want to skip the build if the PR has been closed
+        if: env.DEPLOY == 'true'
         run: rm public/.nojekyll
 
-      - name: Deploy preview
-        uses: rossjrw/pr-preview-action@v1
+      - name: Upload preview artifact
+        if: env.DEPLOY == 'true'
+        uses: actions/upload-artifact@v4
         with:
-          source-dir: ./public/
+          name: preview-pr-${{ github.event.number }}
+          path: public/
+          retention-days: 14
+          if-no-files-found: error
+
+      # Hand over to the workflow that deploys to pages, for every change type:
+      # on "closed" there is no artifact and deploy-preview.yml only removes
+      - name: Trigger deploy workflow
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          gh workflow run deploy-preview.yml \
+            --repo "$GITHUB_REPOSITORY" \
+            --ref "$DEFAULT_BRANCH" \
+            -f pr-number="${{ github.event.number }}" \
+            -f change-type="${{ github.event.action }}" \
+            -f run-id="${{ github.run_id }}"
 
   dependabot:
     name: Handle Dependabot PR
