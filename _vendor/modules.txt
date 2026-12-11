@@ -1,1 +1,1 @@
-# github.com/halogenica/beautifulhugo v0.0.0-20251212183709-c3c3bbb7370d
+# github.com/halogenica/beautifulhugo/v5 v5.3.0

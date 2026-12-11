@@ -1,0 +1,381 @@
+
+
+# Content
+
+- id: dateFormat
+
+  translation: ":date_long"
+
+- id: shortdateFormat
+
+  translation: ":date_medium"
+
+- id: postedOnDate
+
+  translation: "Publegaa il {{ . }}"
+
+- id: lastModified
+
+  translation: "Darrera modifega ell {{ . }}"
+
+- id: translationsLabel
+
+  translation: "Alter lengov: "
+
+- id: translationsSeparator
+
+  translation: ", "
+
+- id: readMore
+
+  translation: "Lensg"
+
+- id: olderPosts
+
+  translation: "Articol pussee vegg"
+
+- id: newerPosts
+
+  translation: "Articoli pussee noeuv"
+
+- id: previousPost
+
+  translation: "Articolo de prima"
+
+- id: nextPost
+
+  translation: "Articolo dopo"
+
+- id: readTime
+
+  translation: "megnuu"
+
+- id: words
+
+  translation: "paroll"
+
+- id: readingTime
+
+  translation: ""
+
+# 404 page
+
+- id: pageNotFound
+
+  translation: "Ocio, quella pagina chi la esist no. (errore 404)"
+
+
+
+# Footer
+
+- id: poweredBy # Accepts HTML
+
+  translation: '<a href="https://gohugo.io">Desviluppaa con Hugo v{{ .Version }}</a> &nbsp;&bull;&nbsp; Tema <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> adattaa de <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>'
+
+
+
+# Navigation
+
+- id: toggleNavigation
+
+  translation: "Attiva/disattiva la navigazion"
+
+- id: languageSwitcherLabel
+
+  translation: "Lengua"
+
+- id: searchToggleLabel
+  translation: "Cerca"
+- id: searchCloseLabel
+  translation: "Sara su ricerca"
+- id: searchPlaceholder
+  translation: "Cerca articoi e pagine…"
+- id: searchResultsLabel
+  translation: "Risultaa de la ricerca"
+- id: searchLoadingText
+  translation: "Se cerchen…"
+- id: searchNoResultsText
+  translation: "Nissub resultat per "
+- id: searchResultSingular
+  translation: "resultat per "
+- id: searchResultPlural
+  translation: "resultaa per "
+- id: searchErrorIndexLoad
+  translation: "Errur in del caregà l'indes de ricerca."
+- id: searchPrevText
+  translation: "Prima"
+- id: searchNextText
+  translation: "Dopo"
+- id: searchUntitledText
+  translation: "Senza titol"
+- id: searchDisabledText
+  translation: "La ricerca l'è desativada."
+
+- id: gcseLabelShort
+
+  translation: "Cerca"
+
+- id: gcseLabelLong
+
+  translation: "Cerca {{ .Site.Title }}"
+
+- id: gcseClose
+
+  translation: "Sara su"
+
+
+
+# Staticman
+
+- id: noComment
+
+  translation: "Nissub comment"
+
+- id: oneComment
+
+  translation: "comment"
+
+- id: moreComment
+
+  translation: "comment"
+
+- id: useMarkdown
+
+  translation: "Te pòdet doperà la sintassi Markdown"
+
+- id: yourName
+
+  translation: "El tò nomm"
+
+- id: yourEmail
+
+  translation: "La toa adressa e-mail"
+
+- id: yourWebsite
+
+  translation: "El tò sitt web"
+
+- id: submit
+
+  translation: "Spedì"
+
+- id: close
+
+  translation: "Sara su"
+
+
+
+# Delayed Disqus
+
+- id: show
+
+  translation: "Mostra"
+
+- id: comments
+
+  translation: "comment"
+
+
+
+# Theme toggle
+
+- id: themeToggleLabel
+
+  translation: "Temma"
+
+- id: themeTooltipAuto
+
+  translation: "Auto (segonda el sistema)"
+
+- id: themeTooltipLight
+
+  translation: "Mod ciar"
+
+- id: themeTooltipDark
+
+  translation: "Mod scür"
+
+
+
+# Related posts
+
+- id: seeAlso
+
+  translation: "Varda anca"
+
+
+
+# Archive
+
+- id: all
+
+  translation: "Tucc"
+
+- id: archiveYearFilter
+
+  translation: "Filtra per ann"
+
+# Categories
+
+- id: categoriesLabel
+
+  translation: "Categurij: "
+
+# View source
+- id: viewSource
+  translation: "Varda surgaent"
+# Menu items / Vos del menu
+
+- id: menu_setup
+
+  translation: "Configurazion"
+
+- id: menu_configuration
+
+  translation: "Impostazion"
+
+- id: menu_layout-options
+
+  translation: "Opzion de layout"
+
+- id: menu_theming
+
+  translation: "Temi"
+
+- id: menu_seo-and-i18n
+
+  translation: "SEO e i18n"
+
+- id: menu_comments-and-social
+
+  translation: "Comment e sociai"
+
+- id: menu_features
+
+  translation: "Funzion"
+
+- id: menu_pages-and-layouts
+
+  translation: "Pagine e layout"
+
+- id: menu_shortcodes
+
+  translation: "Shortcode"
+
+- id: menu_code-blocks
+
+  translation: "Bloch de codes"
+
+- id: menu_markdown-extensions
+
+  translation: "Estension Markdown"
+
+- id: menu_figures-and-galleries
+
+  translation: "Figure e gallerij"
+
+- id: menu_math-and-diagrams
+
+  translation: "Matematega e diagram"
+
+- id: menu_blog
+
+  translation: "Blog"
+
+- id: menu_post
+
+  translation: "Articoi"
+
+- id: menu_tags
+
+  translation: "Tag"
+
+- id: menu_categories
+
+  translation: "Categurij"
+
+- id: menu_archives
+
+  translation: "Archivi"
+
+- id: menu_about
+
+  translation: "Informazion"
+
+# Recipe / Ricetta
+- id: recipePrepTime
+  translation: "Temp de preparazzion"
+- id: recipeCookTime
+  translation: "Temp de cusina"
+- id: recipeTotalTime
+  translation: "Temp total"
+- id: recipeYield
+  translation: "Porzion"
+- id: recipeCategory
+  translation: "Categoria"
+- id: recipeCuisine
+  translation: "Cusina"
+- id: recipeCalories
+  translation: "Calorii"
+- id: recipeIngredients
+  translation: "Ingredient"
+- id: recipeInstructions
+  translation: "Istruzzion"
+- id: recipeDay
+  translation:
+    one: "{{ .Count }} dì"
+    other: "{{ .Count }} dì"
+- id: recipeHour
+  translation:
+    one: "{{ .Count }} ora"
+    other: "{{ .Count }} or"
+- id: recipeMinute
+  translation:
+    one: "{{ .Count }} minut"
+    other: "{{ .Count }} minüt"
+- id: recipeSecond
+  translation:
+    one: "{{ .Count }} segond"
+    other: "{{ .Count }} segond"
+- id: breadcrumbHomeLabel
+  translation: "Pagina principala"
+- id: paginationPageLabel
+  translation: "Pagina {{ . }}"
+- id: tagsLabel
+  translation: "Tag: "
+- id: taxonomyPagesDescription
+  translation: "On indes complet di {{ . }} doperaa per organizà i argoment."
+- id: taxonomyPagesTitle
+  translation: "Sfoja i contegnuu per {{ . }}"
+- id: termPagesDescription
+  translation: "Scoeuvr tucc i articol e i penser ligaa a {{ . }}"
+- id: termPagesTitle
+  translation: "Articol cont el tag '{{ . }}'"
+- id: tocCloseLabel
+  translation: "Sara l'indes"
+- id: tocLabel
+  translation: "Indes"
+- id: tocPostsLabel
+  translation: "Articol"
+- id: videoUnsupported
+  translation: "El tò navigador el pò minga riprodü quest video. Descàrghel inveci."
+
+# Publication
+- id: publicationCite
+  translation: "Cita"
+- id: publicationWebsite
+  translation: "Sit web"
+- id: publicationCode
+  translation: "Codes"
+- id: publicationSlides
+  translation: "Diapositiv"
+- id: publicationPoster
+  translation: "Poster"
+- id: publicationVideo
+  translation: "Video"
+
+# Series
+- id: seriesLabel
+  translation: "Serie"
+- id: seriesPart
+  translation: "Part {{ .Part }} de {{ .Total }}"
