@@ -48,6 +48,9 @@ jobs:
           node-version-file: .nvmrc
           check-latest: true
           cache: npm
+      - name: Setup npm
+        if: env.DEPLOY == 'true'
+        run: npm install --global "$(node -p "require('./package.json').packageManager")"
 
       - name: Install the dependencies
         if: env.DEPLOY == 'true'

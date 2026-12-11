@@ -1,5 +1,10 @@
 {
   "name": "genius-website",
+  "engines": {
+    "node": "24.x",
+    "npm": "11.13.0"
+  },
+  "packageManager": "npm@11.13.0",
   "version": "1.0.0",
   "description": "Hugo-based website of the Genius project",
   "main": "index.js",
