@@ -23,12 +23,5 @@
   "devDependencies": {
     "hugo-extended": "^0.160.1",
     "sass-embedded": "^1.108.2"
-  },
-  "overrides": {
-    "sass": "0.0.0-do-never-install"
-  },
-  "optionalDependencies": {
-    "sass-embedded-linux-x64": "^1.97.2",
-    "sass-embedded-win32-x64": "^1.97.2"
   }
 }
