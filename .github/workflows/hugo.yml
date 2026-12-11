@@ -14,7 +14,7 @@ on:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
-  contents: write
+  contents: read
 
 # Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
 # However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
@@ -31,9 +31,22 @@ jobs:
   run:
     name: Build and publish GitHub pages
     runs-on: ubuntu-latest
+    environment: deployment-gh-pages
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      
+      - name: Create an installation token for the Pages repository
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.DEPLOY_GH_PAGES_CLIENT }}
+          private-key: ${{ secrets.DEPLOY_GH_PAGES_KEY }}
+          # Narrow the installation token to what the deployment actually needs
+          permission-contents: write # the deploy commits to the pages branch
+          
       - name: Install Node.js dependencies with NPM
         run: "npm ci"
 
@@ -63,6 +76,7 @@ jobs:
           folder: ./public
           clean-exclude: pr-preview/
           force: false
+          token: "${{ steps.app-token.outputs.token }}"
 
 
 
