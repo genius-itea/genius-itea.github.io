@@ -9,3 +9,5 @@
 /go.sum              @robin-ifak @christian-wolf-eks
 /_vendor             @robin-ifak @christian-wolf-eks
 /package*.json       @robin-ifak @christian-wolf-eks
+/.nvmrc              @robin-ifak @christian-wolf-eks
+/.npmrc              @robin-ifak @christian-wolf-eks
