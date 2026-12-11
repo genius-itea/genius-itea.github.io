@@ -1,0 +1,139 @@
+.toc-panel {
+  --bs-offcanvas-width: 320px;
+  --bs-offcanvas-bg: var(--bh-bg);
+  --bs-offcanvas-border-color: var(--bh-border);
+  --bs-offcanvas-padding-x: 1.25rem;
+  --bs-offcanvas-padding-y: 1rem;
+  max-width: 85vw;
+}
+
+.toc-panel .offcanvas-header {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--bs-offcanvas-border-color);
+}
+
+.toc-title {
+  font-family: var(--bh-font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--bh-text);
+}
+
+.toc-body {
+  padding-bottom: 2rem;
+}
+
+.toc-body #TableOfContents ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.toc-body #TableOfContents ul ul {
+  padding-left: 1.25rem;
+}
+
+.toc-body #TableOfContents li {
+  margin: 0;
+}
+
+.toc-body #TableOfContents a {
+  display: block;
+  padding: 0.35rem 0.5rem;
+  color: var(--bh-muted);
+  font-family: var(--bh-font-heading);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  border-radius: 0 4px 4px 0;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.toc-body #TableOfContents a:hover {
+  color: var(--bh-accent);
+  border-left-color: var(--bh-accent);
+  background: color-mix(in srgb, var(--bh-accent) 4%, transparent);
+}
+
+.toc-body #TableOfContents a.toc-active {
+  color: var(--bh-accent);
+  font-weight: 600;
+  border-left-color: var(--bh-accent);
+  background: color-mix(in srgb, var(--bh-accent) 8%, transparent);
+}
+
+.toc-post-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.toc-post-list li {
+  margin: 0;
+}
+
+.toc-post-list a {
+  display: block;
+  padding: 0.5rem 0.5rem;
+  color: var(--bh-muted);
+  font-family: var(--bh-font-heading);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  border-radius: 0 4px 4px 0;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.toc-post-list a:hover {
+  color: var(--bh-accent);
+  border-left-color: var(--bh-accent);
+  background: color-mix(in srgb, var(--bh-accent) 4%, transparent);
+}
+
+.toc-post-list a.toc-active {
+  color: var(--bh-accent);
+  font-weight: 600;
+  border-left-color: var(--bh-accent);
+  background: color-mix(in srgb, var(--bh-accent) 8%, transparent);
+}
+
+[data-theme="dark"] .toc-panel {
+  --bs-offcanvas-bg: #222;
+  --bs-offcanvas-border-color: #444;
+}
+
+[data-theme="dark"] .toc-title {
+  color: var(--dark-title);
+}
+
+[data-theme="dark"] .toc-panel .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+[data-theme="dark"] .toc-body #TableOfContents a:hover {
+  color: var(--dark-link);
+  border-left-color: var(--dark-link);
+  background: color-mix(in srgb, var(--dark-link) 6%, transparent);
+}
+
+[data-theme="dark"] .toc-body #TableOfContents a.toc-active {
+  color: var(--dark-link);
+  border-left-color: var(--dark-link);
+  background: color-mix(in srgb, var(--dark-link) 10%, transparent);
+}
+
+[data-theme="dark"] .toc-post-list a:hover {
+  color: var(--dark-link);
+  border-left-color: var(--dark-link);
+  background: color-mix(in srgb, var(--dark-link) 6%, transparent);
+}
+
+[data-theme="dark"] .toc-post-list a.toc-active {
+  color: var(--dark-link);
+  border-left-color: var(--dark-link);
+  background: color-mix(in srgb, var(--dark-link) 10%, transparent);
+}

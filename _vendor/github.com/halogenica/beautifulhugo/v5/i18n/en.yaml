@@ -1,0 +1,252 @@
+# Content
+- id: dateFormat
+  translation: ":date_long"
+- id: shortdateFormat
+  translation: ":date_medium"
+- id: postedOnDate
+  translation: "Posted on {{ . }}"
+- id: lastModified
+  translation: "Last modified on {{ . }}"
+- id: translationsLabel
+  translation: "Other languages: "
+- id: translationsSeparator
+  translation: ", "
+- id: readMore
+  translation: "Read More"
+- id: olderPosts
+  translation: "Older Posts"
+- id: newerPosts
+  translation: "Newer Posts"
+- id: previousPost
+  translation: "Previous Post"
+- id: nextPost
+  translation: "Next Post"
+- id: readTime
+  translation: "min"
+- id: words
+  translation: "words"
+- id: readingTime
+  translation: ""
+
+# 404 page
+- id: pageNotFound
+  translation: "Whoops, this page doesn't exist. Move along. (404 error)"
+
+# Footer
+- id: poweredBy # Accepts HTML
+  translation: '<a href="https://gohugo.io">Hugo v{{ .Version }}</a> powered &nbsp;&bull;&nbsp; Theme <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> adapted from <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>'
+
+# Navigation
+- id: toggleNavigation
+  translation: "Toggle navigation"
+- id: languageSwitcherLabel
+  translation: "Language"
+- id: searchToggleLabel
+  translation: "Search"
+- id: searchCloseLabel
+  translation: "Close search"
+- id: searchPlaceholder
+  translation: "Search posts and pages…"
+- id: searchResultsLabel
+  translation: "Search results"
+- id: searchLoadingText
+  translation: "Searching…"
+- id: searchNoResultsText
+  translation: "No results found for "
+- id: searchResultSingular
+  translation: "result for "
+- id: searchResultPlural
+  translation: "results for "
+- id: searchErrorIndexLoad
+  translation: "Error loading search index."
+- id: searchPrevText
+  translation: "Previous"
+- id: searchNextText
+  translation: "Next"
+- id: searchUntitledText
+  translation: "Untitled"
+- id: searchDisabledText
+  translation: "Search is disabled."
+- id: gcseLabelShort
+  translation: "Search"
+- id: gcseLabelLong
+  translation: "Search {{ .Site.Title }}"
+- id: gcseClose
+  translation: "Close"
+
+# Staticman
+- id: noComment
+  translation: "No comment"
+- id: oneComment
+  translation: "comment"
+- id: moreComment
+  translation: "comments"
+- id: useMarkdown
+  translation: "You can use Markdown syntax"
+- id: yourName
+  translation: "Your name"
+- id: yourEmail
+  translation: "Your email address"
+- id: yourWebsite
+  translation: "Your website"
+- id: submit
+  translation: "Submit"
+- id: close
+  translation: "Close"
+
+# Theme toggle
+- id: themeToggleLabel
+  translation: "Theme"
+- id: themeTooltipAuto
+  translation: "Auto (follows system)"
+- id: themeTooltipLight
+  translation: "Light mode"
+- id: themeTooltipDark
+  translation: "Dark mode"
+
+# Delayed Disqus
+- id: show
+  translation: "Show"
+- id: comments
+  translation: "comments" 
+
+# Related posts
+- id: seeAlso
+  translation: "See also"
+
+# Archive
+- id: all
+  translation: "All"
+- id: archiveYearFilter
+  translation: "Filter by year"
+
+# Categories / Tags
+- id: categoriesLabel
+  translation: "Categories: "
+- id: tagsLabel
+  translation: "Tags: "
+
+# Table of Contents
+- id: tocLabel
+  translation: "Table of Contents"
+- id: tocPostsLabel
+  translation: "Posts"
+- id: tocCloseLabel
+  translation: "Close table of contents"
+
+# Breadcrumb / Pagination
+- id: breadcrumbHomeLabel
+  translation: "Home"
+- id: paginationPageLabel
+  translation: "Page {{ . }}"
+
+# CollectionPage schema
+- id: termPagesTitle
+  translation: "Articles tagged with '{{ . }}'"
+- id: termPagesDescription
+  translation: "Explore all posts and thoughts related to {{ . }}"
+- id: taxonomyPagesTitle
+  translation: "Browse Content by {{ . }}"
+- id: taxonomyPagesDescription
+  translation: "A complete index of {{ . }} used to organize topics."
+
+# View source
+- id: viewSource
+  translation: "View source"
+# Menu items
+- id: menu_setup
+  translation: "Setup"
+- id: menu_configuration
+  translation: "Configuration"
+- id: menu_layout-options
+  translation: "Layout Options"
+- id: menu_theming
+  translation: "Theming"
+- id: menu_seo-and-i18n
+  translation: "SEO & i18n"
+- id: menu_comments-and-social
+  translation: "Comments & Social"
+- id: menu_features
+  translation: "Features"
+- id: menu_pages-and-layouts
+  translation: "Pages & Layouts"
+- id: menu_shortcodes
+  translation: "Shortcodes"
+- id: menu_code-blocks
+  translation: "Code Blocks"
+- id: menu_markdown-extensions
+  translation: "Markdown Extensions"
+- id: menu_figures-and-galleries
+  translation: "Figures & Galleries"
+- id: menu_math-and-diagrams
+  translation: "Math & Diagrams"
+- id: menu_blog
+  translation: "Blog"
+- id: menu_post
+  translation: "Posts"
+- id: menu_tags
+  translation: "Tags"
+- id: menu_categories
+  translation: "Categories"
+- id: menu_archives
+  translation: "Archives"
+- id: menu_about
+  translation: "About"
+
+# Recipe
+- id: recipePrepTime
+  translation: "Prep Time"
+- id: recipeCookTime
+  translation: "Cook Time"
+- id: recipeTotalTime
+  translation: "Total Time"
+- id: recipeYield
+  translation: "Yield"
+- id: recipeCategory
+  translation: "Category"
+- id: recipeCuisine
+  translation: "Cuisine"
+- id: recipeCalories
+  translation: "Calories"
+- id: recipeIngredients
+  translation: "Ingredients"
+- id: recipeInstructions
+  translation: "Instructions"
+- id: recipeDay
+  translation:
+    one: "{{ .Count }} Day"
+    other: "{{ .Count }} Days"
+- id: recipeHour
+  translation:
+    one: "{{ .Count }} Hr"
+    other: "{{ .Count }} Hrs"
+- id: recipeMinute
+  translation:
+    one: "{{ .Count }} Min"
+    other: "{{ .Count }} Mins"
+- id: recipeSecond
+  translation:
+    one: "{{ .Count }} Sec"
+    other: "{{ .Count }} Secs"
+- id: videoUnsupported
+  translation: "Your browser cannot play this video. Download it instead."
+
+# Publication
+- id: publicationCite
+  translation: "Cite"
+- id: publicationWebsite
+  translation: "Website"
+- id: publicationCode
+  translation: "Code"
+- id: publicationSlides
+  translation: "Slides"
+- id: publicationPoster
+  translation: "Poster"
+- id: publicationVideo
+  translation: "Video"
+
+# Series
+- id: seriesLabel
+  translation: "Series"
+- id: seriesPart
+  translation: "Part {{ .Part }} of {{ .Total }}"

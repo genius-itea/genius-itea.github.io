@@ -1,0 +1,247 @@
+# Content
+- id: dateFormat
+  translation: ":date_long"
+- id: shortdateFormat
+  translation: ":date_medium"
+- id: postedOnDate
+  translation: "Gepost op {{ . }}"
+- id: lastModified
+  translation: "Laatst gewijzigd op {{ . }}"
+- id: translationsLabel
+  translation: "Andere talen: "
+- id: translationsSeparator
+  translation: ", "
+- id: readMore
+  translation: "Meer lezen"
+- id: olderPosts
+  translation: "Oudere berichten"
+- id: newerPosts
+  translation: "Nieuwere berichten"
+- id: previousPost
+  translation: "Vorige bericht"
+- id: nextPost
+  translation: "Volgende bericht"
+- id: readTime
+  translation: "minuten"
+- id: words
+  translation: "woorden"
+- id: readingTime
+  translation: ""
+
+# 404 page
+- id: pageNotFound
+  translation: "Oeps, deze pagina bestaat niet. (404 Error)"
+
+# Footer
+- id: poweredBy # Accepts HTML
+  translation: '<a href="https://gohugo.io">Hugo v{{ .Version }}</a>-aangedreven &nbsp;&bull;&nbsp; Thema door <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> aangepast van <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>'
+
+# Navigation
+- id: toggleNavigation
+  translation: "Navigatie"
+- id: languageSwitcherLabel
+  translation: "Taal"
+- id: searchToggleLabel
+  translation: "Zoeken"
+- id: searchCloseLabel
+  translation: "Zoeken sluiten"
+- id: searchPlaceholder
+  translation: "Berichten en pagina's zoeken…"
+- id: searchResultsLabel
+  translation: "Zoekresultaten"
+- id: searchLoadingText
+  translation: "Zoeken…"
+- id: searchNoResultsText
+  translation: "Geen resultaten voor "
+- id: searchResultSingular
+  translation: "resultaat voor "
+- id: searchResultPlural
+  translation: "resultaten voor "
+- id: searchErrorIndexLoad
+  translation: "Fout bij laden van zoekindex."
+- id: searchPrevText
+  translation: "Vorige"
+- id: searchNextText
+  translation: "Volgende"
+- id: searchUntitledText
+  translation: "Zonder titel"
+- id: searchDisabledText
+  translation: "Zoeken is uitgeschakeld."
+- id: gcseLabelShort
+  translation: "Zoeken"
+- id: gcseLabelLong
+  translation: "Zoek {{ .Site.Title }}"
+- id: gcseClose
+  translation: "Sluiten"
+
+# Staticman
+- id: noComment
+  translation: "Geen commentaar"
+- id: oneComment
+  translation: "reactie"
+- id: moreComment
+  translation: "reacties"
+- id: useMarkdown
+  translation: "Je kunt Markdown-syntax gebruiken"
+- id: yourName
+  translation: "Jouw naam"
+- id: yourEmail
+  translation: "Jouw e-mailadres"
+- id: yourWebsite
+  translation: "Jouw website"
+- id: submit
+  translation: "Verzenden"
+- id: close
+  translation: "Sluiten"
+
+# Delayed Disqus
+- id: show
+  translation: "Laat zien"
+- id: comments
+  translation: "reacties"
+
+# Theme toggle
+- id: themeToggleLabel
+  translation: "Thema"
+- id: themeTooltipAuto
+  translation: "Auto (volgt systeem)"
+- id: themeTooltipLight
+  translation: "Lichte modus"
+- id: themeTooltipDark
+  translation: "Donkere modus"
+
+# Related posts
+- id: seeAlso
+  translation: "Zie ook"
+
+# Archive
+- id: all
+  translation: "Alles"
+- id: archiveYearFilter
+  translation: "Filter op jaar"
+
+# Categories
+- id: categoriesLabel
+  translation: "Categorieën: "
+
+# View source
+- id: viewSource
+  translation: "Bron bekijken"
+
+# Menu items / Menu-items
+- id: menu_setup
+  translation: "Installatie"
+- id: menu_configuration
+  translation: "Configuratie"
+- id: menu_layout-options
+  translation: "Indelingsopties"
+- id: menu_theming
+  translation: "Thema's"
+- id: menu_seo-and-i18n
+  translation: "SEO en i18n"
+- id: menu_comments-and-social
+  translation: "Reacties en sociaal"
+- id: menu_features
+  translation: "Functies"
+- id: menu_pages-and-layouts
+  translation: "Pagina's en indelingen"
+- id: menu_shortcodes
+  translation: "Shortcodes"
+- id: menu_code-blocks
+  translation: "Codeblokken"
+- id: menu_markdown-extensions
+  translation: "Markdown-extensies"
+- id: menu_figures-and-galleries
+  translation: "Afbeeldingen en galerijen"
+- id: menu_math-and-diagrams
+  translation: "Wiskunde en diagrammen"
+- id: menu_blog
+  translation: "Blog"
+- id: menu_post
+  translation: "Berichten"
+- id: menu_tags
+  translation: "Tags"
+- id: menu_categories
+  translation: "Categorieën"
+- id: menu_archives
+  translation: "Archief"
+- id: menu_about
+  translation: "Over"
+
+# Recipe / Recept
+- id: recipePrepTime
+  translation: "Voorbereidingstijd"
+- id: recipeCookTime
+  translation: "Kooktijd"
+- id: recipeTotalTime
+  translation: "Totale tijd"
+- id: recipeYield
+  translation: "Porties"
+- id: recipeCategory
+  translation: "Categorie"
+- id: recipeCuisine
+  translation: "Keuken"
+- id: recipeCalories
+  translation: "Calorieën"
+- id: recipeIngredients
+  translation: "Ingrediënten"
+- id: recipeInstructions
+  translation: "Instructies"
+- id: recipeDay
+  translation:
+    one: "{{ .Count }} dag"
+    other: "{{ .Count }} dagen"
+- id: recipeHour
+  translation:
+    one: "{{ .Count }} uur"
+    other: "{{ .Count }} uur"
+- id: recipeMinute
+  translation:
+    one: "{{ .Count }} minuut"
+    other: "{{ .Count }} minuten"
+- id: recipeSecond
+  translation:
+    one: "{{ .Count }} seconde"
+    other: "{{ .Count }} seconden"
+- id: breadcrumbHomeLabel
+  translation: "Home"
+- id: paginationPageLabel
+  translation: "Pagina {{ . }}"
+- id: tagsLabel
+  translation: "Tags: "
+- id: taxonomyPagesDescription
+  translation: "Een volledige index van {{ . }} om onderwerpen te ordenen."
+- id: taxonomyPagesTitle
+  translation: "Blader door inhoud op {{ . }}"
+- id: termPagesDescription
+  translation: "Verken alle berichten en gedachten over {{ . }}"
+- id: termPagesTitle
+  translation: "Artikelen met tag '{{ . }}'"
+- id: tocCloseLabel
+  translation: "Inhoudsopgave sluiten"
+- id: tocLabel
+  translation: "Inhoudsopgave"
+- id: tocPostsLabel
+  translation: "Berichten"
+- id: videoUnsupported
+  translation: "Je browser kan deze video niet afspelen. Download de video in plaats daarvan."
+
+# Publication
+- id: publicationCite
+  translation: "Citeren"
+- id: publicationWebsite
+  translation: "Website"
+- id: publicationCode
+  translation: "Code"
+- id: publicationSlides
+  translation: "Dia's"
+- id: publicationPoster
+  translation: "Poster"
+- id: publicationVideo
+  translation: "Video"
+
+# Series
+- id: seriesLabel
+  translation: "Serie"
+- id: seriesPart
+  translation: "Deel {{ .Part }} van {{ .Total }}"

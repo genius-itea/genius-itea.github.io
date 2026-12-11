@@ -88,7 +88,7 @@ Params:
     # strava: "userid"
     # lastfm: "username"
 
-theme: "github.com/halogenica/beautifulhugo"
+theme: "github.com/halogenica/beautifulhugo/v5"
 
 menu:
   main:

@@ -1,0 +1,362 @@
+/* --- Dark Mode Overrides --- */
+
+[data-theme="dark"] {
+  --dark-bg: black;
+  --dark-fg: white;
+  --dark-link: #66bfff;
+  --dark-navbar-bg: #505050;
+  --dark-navbar-border: #AAA;
+  --dark-navbar-text: #b0b0b0;
+  --dark-navbar-hover: #b0e0ff;
+  --dark-surface-hover: #666;
+  --dark-surface: #444;
+  --dark-surface-active: #555;
+  --dark-muted: #AAA;
+  --dark-accent: var(--bh-accent);
+  --dark-code-bg: #222;
+  --dark-code-fg: #fbb;
+  --dark-code-block-bg: #0d1117;
+  --dark-code-block-fg: #e6edf3;
+  --dark-card-bg: #222;
+  --dark-list-bg: #333;
+  --dark-table-odd: #181818;
+  --dark-table-even: #303030;
+  --dark-subtle: #888;
+  --dark-title: #eee;
+  --dark-on-accent: #fff;
+  --dark-overlay-hover: rgba(255, 255, 255, 0.04);
+}
+
+/* The light-mode rules use the --bh-* variables, so dark mode points them at
+   the --dark-* values. The :root prefix makes these win over a site :root
+   rule in custom.css. */
+:root[data-theme="dark"] {
+  --bh-bg: var(--dark-bg);
+  --bh-text: var(--dark-fg);
+  --bh-muted: var(--dark-muted);
+  --bh-subtle: var(--dark-subtle);
+  --bh-faint: var(--dark-muted);
+  --bh-link: var(--dark-link);
+  --bh-accent-strong: var(--dark-link);
+  --bh-accent-bg: var(--dark-surface-active);
+  --bh-on-accent: var(--dark-on-accent);
+  --bh-navbar-bg: var(--dark-navbar-bg);
+  --bh-navbar-border: var(--dark-navbar-border);
+  --bh-hover-bg: var(--dark-surface-active);
+  --bh-overlay-hover: var(--dark-overlay-hover);
+  --bh-panel-bg: var(--dark-surface);
+  --bh-card-bg: var(--dark-card-bg);
+  --bh-card-border: var(--dark-surface-active);
+  --bh-border: var(--dark-surface-active);
+  --bh-border-strong: var(--dark-surface-active);
+  --bh-rule: var(--dark-surface);
+
+  /* Bootstrap keys its dark values off data-bs-theme, which the theme does not
+     set. These are the Bootstrap 5.3 dark values for <mark> and callouts. */
+  --bs-highlight-bg: #664d03;
+  --bs-highlight-color: #fff3cd;
+  --bs-primary-text-emphasis: #6ea8fe;
+  --bs-primary-bg-subtle: #031633;
+  --bs-primary-border-subtle: #084298;
+  --bs-secondary-text-emphasis: #a7acb1;
+  --bs-secondary-bg-subtle: #161719;
+  --bs-secondary-border-subtle: #41464b;
+  --bs-success-text-emphasis: #75b798;
+  --bs-success-bg-subtle: #051b11;
+  --bs-success-border-subtle: #0f5132;
+  --bs-info-text-emphasis: #6edff6;
+  --bs-info-bg-subtle: #032830;
+  --bs-info-border-subtle: #087990;
+  --bs-warning-text-emphasis: #ffda6a;
+  --bs-warning-bg-subtle: #332701;
+  --bs-warning-border-subtle: #997404;
+  --bs-danger-text-emphasis: #ea868f;
+  --bs-danger-bg-subtle: #2c0b0e;
+  --bs-danger-border-subtle: #842029;
+  --bs-light-text-emphasis: #f8f9fa;
+  --bs-light-bg-subtle: #343a40;
+  --bs-light-border-subtle: #495057;
+  --bs-dark-text-emphasis: #dee2e6;
+  --bs-dark-bg-subtle: #1a1d20;
+  --bs-dark-border-subtle: #343a40;
+}
+
+[data-theme="dark"] p a {
+  color: var(--dark-link);
+}
+
+[data-theme="dark"] a {
+  color: var(--dark-link);
+}
+
+[data-theme="dark"] blockquote {
+  border-left: 5px solid var(--dark-surface);
+}
+
+[data-theme="dark"] figure.white img,
+[data-theme="dark"] p.white img {
+  background-color: white;
+}
+
+/* --- Navbar --- */
+[data-theme="dark"] .navbar-custom .navbar-brand,
+[data-theme="dark"] .navbar-custom .nav-link {
+  color: var(--dark-navbar-text);
+}
+
+[data-theme="dark"] .navbar-custom .navbar-brand:hover,
+[data-theme="dark"] .navbar-custom .navbar-brand:focus,
+[data-theme="dark"] .navbar-custom .nav-link:hover,
+[data-theme="dark"] .navbar-custom .nav-link:focus {
+  color: var(--dark-navbar-hover);
+}
+
+[data-theme="dark"] .navbar-custom .dropdown-menu {
+  background: var(--dark-surface);
+}
+
+[data-theme="dark"] .navbar-custom .dropdown-item {
+  color: var(--dark-navbar-text);
+}
+
+[data-theme="dark"] .navbar-custom .dropdown-item:hover,
+[data-theme="dark"] .navbar-custom .dropdown-item:focus,
+[data-theme="dark"] .navbar-custom .dropdown-item.active,
+[data-theme="dark"] .navbar-custom .dropdown-item:active {
+  color: var(--dark-navbar-hover);
+}
+
+/* --- Post preview --- */
+[data-theme="dark"] .post-preview a {
+  color: var(--dark-muted);
+}
+
+/* --- Pager --- */
+[data-theme="dark"] .nav-side-arrow {
+  color: var(--dark-muted);
+}
+
+[data-theme="dark"] .post-pager li a,
+[data-theme="dark"] .post-pager li button {
+  background: var(--dark-surface);
+  border-color: var(--dark-surface-active);
+}
+
+/* --- See Also --- */
+[data-theme="dark"] .see-also-item {
+  color: var(--dark-fg);
+  border-color: var(--dark-surface-active);
+  border-left-color: var(--dark-accent);
+}
+
+[data-theme="dark"] .see-also-item:hover,
+[data-theme="dark"] .see-also-item:focus {
+  color: var(--dark-link);
+}
+
+[data-theme="dark"] .see-also-item-subtitle {
+  color: var(--dark-muted);
+}
+
+/* --- Archive year selector --- */
+
+[data-theme="dark"] .archive-year-btn {
+  border-color: var(--dark-surface-active);
+}
+
+[data-theme="dark"] .archive-year-btn:hover {
+  color: var(--dark-link);
+}
+
+[data-theme="dark"] .archive-year-btn:focus-visible {
+  outline-color: var(--dark-accent);
+}
+
+/* --- Archive list --- */
+
+[data-theme="dark"] .archive-item {
+  color: var(--dark-fg);
+  border-color: var(--dark-surface-active);
+  border-left-color: var(--dark-accent);
+}
+
+[data-theme="dark"] .archive-item:hover,
+[data-theme="dark"] .archive-item:focus {
+  color: var(--dark-link);
+}
+
+[data-theme="dark"] .archive-item-subtitle {
+  color: var(--dark-muted);
+}
+
+[data-theme="dark"] .archive-item-date {
+  color: var(--dark-muted);
+}
+
+/* --- Terms list --- */
+
+[data-theme="dark"] .terms-item {
+  border-color: var(--dark-surface-active);
+  border-left-color: var(--dark-accent);
+}
+
+[data-theme="dark"] .terms-item-header a {
+  color: var(--dark-fg);
+}
+
+[data-theme="dark"] .terms-item-header a:hover,
+[data-theme="dark"] .terms-item-header a:focus {
+  color: var(--dark-link);
+}
+
+/* --- Footer --- */
+[data-theme="dark"] footer {
+  background: var(--dark-surface);
+  border-top: 1px solid var(--dark-navbar-border);
+}
+
+[data-theme="dark"] footer a {
+  color: var(--dark-muted);
+}
+
+[data-theme="dark"] footer .text-muted {
+  color: var(--dark-subtle) !important;
+}
+
+/* --- Tables --- */
+[data-theme="dark"] table tr {
+  background-color: var(--dark-table-odd);
+}
+
+[data-theme="dark"] table tr:nth-child(2n) {
+  background-color: var(--dark-table-even);
+}
+
+/* --- Code --- */
+[data-theme="dark"] code {
+  background-color: var(--dark-code-bg);
+  color: var(--dark-code-fg);
+}
+
+[data-theme="dark"] pre:not(.chroma) > code:not(.hljs) {
+  background-color: var(--dark-code-block-bg);
+  color: var(--dark-code-block-fg);
+}
+
+/* --- Cards --- */
+[data-theme="dark"] .card {
+  background-color: var(--dark-card-bg);
+}
+
+[data-theme="dark"] .list-group-item {
+  background-color: var(--dark-list-bg);
+}
+
+/* --- Callout Boxes (dark mode) --- */
+/* Colors come from the --bs-* variables at the top of this file. */
+[data-theme="dark"] .box-note,
+[data-theme="dark"] .box-warning,
+[data-theme="dark"] .box-error,
+[data-theme="dark"] .box-success {
+  border-top-color: var(--dark-surface);
+  border-right-color: var(--dark-surface);
+  border-bottom-color: var(--dark-surface);
+}
+
+/* Theme-dependent visibility (usable for mermaid diagrams, image pairs, etc.) */
+.theme-dark {
+  display: none;
+}
+
+.theme-light {
+  display: block;
+}
+
+[data-theme="dark"] .theme-dark {
+  display: block;
+}
+
+[data-theme="dark"] .theme-light {
+  display: none;
+}
+
+/* --- Tabs shortcode --- */
+[data-theme="dark"] .tabs-shortcode .nav-tabs {
+  border-bottom-color: var(--dark-surface-active);
+}
+
+[data-theme="dark"] .tabs-shortcode .nav-tabs .nav-link {
+  color: var(--dark-muted);
+}
+
+/* --- Details shortcode --- */
+[data-theme="dark"] .details-shortcode {
+  border-color: var(--dark-surface-active);
+}
+
+[data-theme="dark"] .details-shortcode > summary::before {
+  border-right-color: var(--dark-accent);
+  border-bottom-color: var(--dark-accent);
+}
+
+/* --- Copy button --- */
+[data-theme="dark"] .copyCodeButton {
+  --bs-btn-color: var(--bs-secondary-text-emphasis);
+  --bs-btn-border-color: var(--bs-secondary);
+  --bs-btn-hover-color: var(--dark-on-accent);
+  --bs-btn-hover-bg: var(--bs-secondary);
+  --bs-btn-hover-border-color: var(--bs-secondary);
+  --bs-btn-active-color: var(--dark-on-accent);
+  --bs-btn-active-bg: color-mix(in srgb, var(--bs-secondary), black 15%);
+  --bs-btn-active-border-color: color-mix(in srgb, var(--bs-secondary), black 20%);
+}
+
+[data-theme="dark"] .copyCodeButton.btn-success {
+  --bs-btn-color: var(--dark-on-accent);
+  --bs-btn-bg: var(--bs-success);
+  --bs-btn-border-color: var(--bs-success);
+  --bs-btn-hover-color: var(--dark-on-accent);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--bs-success), black 15%);
+  --bs-btn-hover-border-color: color-mix(in srgb, var(--bs-success), black 20%);
+}
+
+/* --- View source --- */
+[data-theme="dark"] .btn-view-source {
+  background: var(--dark-surface);
+  border-color: var(--dark-surface-active);
+  color: var(--dark-fg);
+}
+
+/* --- Navbar Search --- */
+
+[data-theme="dark"] .navbar-search-icon {
+  color: var(--dark-muted);
+}
+
+[data-theme="dark"] .navbar-search-input {
+  color: var(--dark-navbar-text);
+  border-bottom-color: var(--dark-accent);
+}
+
+[data-theme="dark"] .navbar-search-results {
+  border-top: 1px solid var(--dark-navbar-border);
+}
+
+[data-theme="dark"] .navbar-search-result-item {
+  color: var(--dark-navbar-text);
+  border-bottom-color: var(--dark-navbar-border);
+}
+
+[data-theme="dark"] .navbar-search-result-item:hover,
+[data-theme="dark"] .navbar-search-result-item:focus {
+  background: var(--dark-surface);
+  color: var(--dark-navbar-hover);
+}
+
+[data-theme="dark"] .navbar-search-result-excerpt {
+  color: var(--dark-muted);
+}
+
+[data-theme="dark"] .navbar-search-no-results {
+  color: var(--dark-muted);
+}
