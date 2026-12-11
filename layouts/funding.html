@@ -4,7 +4,7 @@
       <div class="{{ cond .Params.fullWidth "col-12" "col-md-10 offset-md-1" }}">
         {{ .Content }}
         
-        {{ range (.Pages.ByParam "country").ByWeight }}
+        {{ range .Pages.ByParam "country" }}
         <div class="funding-agency">
             <div class="image">
                 {{ $agencyPage := . -}}
