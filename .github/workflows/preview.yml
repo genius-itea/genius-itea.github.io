@@ -41,6 +41,17 @@ jobs:
             echo EOF
           } >> "$GITHUB_OUTPUT"
 
+      - name: Set up Node.js
+        if: env.DEPLOY == 'true'
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          check-latest: true
+          cache: npm
+      - name: Setup npm
+        if: env.DEPLOY == 'true'
+        run: npm install --global "$(node -p "require('./package.json').packageManager")"
+
       - name: Install the dependencies
         if: env.DEPLOY == 'true'
         run: npm ci

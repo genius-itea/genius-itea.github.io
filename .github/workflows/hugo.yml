@@ -47,6 +47,15 @@ jobs:
           # Narrow the installation token to what the deployment actually needs
           permission-contents: write # the deploy commits to the pages branch
           
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          check-latest: true
+          cache: npm
+      - name: Setup npm
+        run: npm install --global "$(node -p "require('./package.json').packageManager")"
+
       - name: Install Node.js dependencies with NPM
         run: "npm ci"
 
