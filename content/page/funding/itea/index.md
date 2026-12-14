@@ -10,4 +10,4 @@ params:
     url: https://itea4.org/
 ---
 
-Genius is an RD&I project under the umbrella of the Eureka Cluster ITEA.
+*Eureka Cluster on software innovation*

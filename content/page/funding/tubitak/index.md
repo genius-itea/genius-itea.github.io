@@ -5,7 +5,7 @@ date: '2025-09-09'
 draft: false
 params:
     logo: turkey-tubitak-2.png
-    country: Turkey
+    country: Türkiye
     # url: https://
 ---
 
