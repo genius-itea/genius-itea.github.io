@@ -11,6 +11,7 @@ on:
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
+  delete:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
@@ -86,6 +87,62 @@ jobs:
           clean-exclude: pr-preview/
           force: false
           token: "${{ steps.app-token.outputs.token }}"
+  
+  cleanup:
+    runs-on: ubuntu-latest
+    if: github.event_name != 'delete' || github.event.ref_type == 'branch'
 
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: write
 
+    steps:
+      # This whole job gets by with the default GITHUB_TOKEN: the two listings need no more
+      # than the read scopes the job already has, and the write below is a workflow_dispatch,
+      # which preview.yml triggers the same way. The app token stays where a push to the
+      # pages branch has to be committed, in the "run" job and in deploy-preview.yml.
+      - name: List open pull requests
+        id: open-prs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          OPEN_PRS=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --json number --jq '.[].number')
+          echo "Open PRs: $OPEN_PRS"
+          echo "numbers=$OPEN_PRS" >> "$GITHUB_OUTPUT"
 
+      - name: List deployed preview directories
+        id: deployed-dirs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Adjust here if the Pages repository is a different one:
+          PAGES_REPO: ${{ github.repository }}
+        run: |
+          DEPLOYED_DIRS=$(gh api "repos/$PAGES_REPO/contents/pr-preview?ref=gh-pages" --jq '.[].name' 2>/dev/null || echo "")
+          echo "Deployed dirs: $DEPLOYED_DIRS"
+          echo "dirs=$DEPLOYED_DIRS" >> "$GITHUB_OUTPUT"
+
+      - name: Trigger deletion of stale previews
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          OPEN_PRS: ${{ steps.open-prs.outputs.numbers }}
+          DEPLOYED_DIRS: ${{ steps.deployed-dirs.outputs.dirs }}
+        run: |
+          for DIR in $DEPLOYED_DIRS; do
+            if [[ "$DIR" =~ ^pr-([0-9]+)$ ]]; then
+              PR_NUM="${BASH_REMATCH[1]}"
+
+              if ! echo "$OPEN_PRS" | grep -qw "$PR_NUM"; then
+                echo "PR #$PR_NUM is closed. Triggering removal..."
+                gh workflow run deploy-preview.yml \
+                  --repo "$GITHUB_REPOSITORY" \
+                  --ref "$DEFAULT_BRANCH" \
+                  -f pr-number="$PR_NUM" \
+                  -f change-type="closed" \
+                  -f run-id="0"
+              else
+                echo "PR #$PR_NUM is still open. Keeping it."
+              fi
+            fi
+          done
