@@ -20,6 +20,9 @@
                     {{ with $.Params.location }}{{ . }}. {{ end }}
                     {{ with $.Params.publicationDate }}{{ . }}. {{ end }}
                     {{ with $.Params.url }}<a href="{{ . }}" target="_blank">Weblink</a>. {{ end }}
+                {{ else if eq . "deliverable" }}
+                    {{ with $.Params.deliverable }}Deliverable {{ . }}. {{ end }}
+                    {{ with $.Params.publicationDate }}{{ . }}. {{ end }}
                 {{ end }}
             {{ else }}
                 {{ warnf "Publication in %s has no parameter `kind` set. Please fix it." . }}
@@ -33,7 +36,7 @@
         {{ with .Params.download }}
             <div class="download">
                 {{ $res := ($.Resources.Get .) }}
-                <a href="{{ $res.Permalink }}" target="_blank">Download publication</a>
+                <a href="{{ $res.Permalink }}" target="_blank">Download {{ cond (eq $.Params.kind "deliverable") "deliverable" "publication" }}</a>
             </div>
         {{ end }}
     </div>

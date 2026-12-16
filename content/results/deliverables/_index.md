@@ -7,6 +7,13 @@ menu:
     main:
         parent: results
         weight: 2
+
+build:
+    render: always
+cascade:
+    build:
+        list: local
+        render: never
 ---
 
-Genius project public deliverables are published here.
+GENIUS project public deliverables are published here.
