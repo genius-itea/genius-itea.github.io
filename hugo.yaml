@@ -93,6 +93,11 @@ Params:
 
 theme: "github.com/halogenica/beautifulhugo/v5"
 
+taxonomies:
+  tag: tags
+  category: categories
+  impact: impacts
+
 menu:
   main:
   - name: About us
