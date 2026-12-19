@@ -72,14 +72,14 @@
             "content" (trim (replaceRE `\s+` " " .Plain) " ")) -}}
     {{- end -}}
 {{- end -}}
-{{- range slice "/publications" "/results/deliverables" -}}
+{{- range slice "/publications" "/results/deliverables" "/page/funding" -}}
     {{- with site.GetPage . -}}
         {{- $list := . -}}
         {{- range .Pages -}}
             {{- $p := .Params -}}
             {{- $authors := "" -}}
             {{- with $p.authors -}}{{- if reflect.IsSlice . -}}{{- $authors = delimit . ", " -}}{{- else -}}{{- $authors = string . -}}{{- end -}}{{- end -}}
-            {{- $details := delimit (slice ($p.booktitle | default "") ($p.publisher | default "") ($p.location | default "") ($p.publicationDate | default "") (cond (isset $p "deliverable") (printf "Deliverable %v" $p.deliverable) "")) " " -}}
+            {{- $details := delimit (slice ($p.booktitle | default "") ($p.publisher | default "") ($p.location | default "") ($p.publicationDate | default "") (cond (isset $p "deliverable") (printf "Deliverable %v" $p.deliverable) "") ($p.country | default "")) " " -}}
             {{- $index = $index | append (dict
                 "title" .Title
                 "url" (printf "%s#%s" $list.Permalink ($p.id | default .File.ContentBaseName))
