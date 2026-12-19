@@ -5,7 +5,7 @@
         {{ .Content }}
         
         {{ range sort (sort .Pages "Params.country") "Weight" }}
-        <div class="funding-agency">
+        <div class="funding-agency" id="{{ .File.ContentBaseName }}">
             <div class="image">
                 {{ $agencyPage := . -}}
                 {{ with .Params.logo -}}
