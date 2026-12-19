@@ -51,7 +51,7 @@ jobs:
           permission-contents: write # the deploy commits to the pages branch
           
       - name: Set up Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           check-latest: true
@@ -100,10 +100,6 @@ jobs:
       actions: write
 
     steps:
-      # This whole job gets by with the default GITHUB_TOKEN: the two listings need no more
-      # than the read scopes the job already has, and the write below is a workflow_dispatch,
-      # which preview.yml triggers the same way. The app token stays where a push to the
-      # pages branch has to be committed, in the "run" job and in deploy-preview.yml.
       - name: List open pull requests
         id: open-prs
         env:
@@ -111,7 +107,11 @@ jobs:
         run: |
           OPEN_PRS=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --json number --jq '.[].number')
           echo "Open PRs: $OPEN_PRS"
-          echo "numbers=$OPEN_PRS" >> "$GITHUB_OUTPUT"
+          {
+            echo "numbers<<OPEN_PRS_EOF"
+            echo "$OPEN_PRS"
+            echo OPEN_PRS_EOF
+          } >> "$GITHUB_OUTPUT"
 
       - name: List deployed preview directories
         id: deployed-dirs
@@ -122,7 +122,11 @@ jobs:
         run: |
           DEPLOYED_DIRS=$(gh api "repos/$PAGES_REPO/contents/pr-preview?ref=gh-pages" --jq '.[].name' 2>/dev/null || echo "")
           echo "Deployed dirs: $DEPLOYED_DIRS"
-          echo "dirs=$DEPLOYED_DIRS" >> "$GITHUB_OUTPUT"
+          {
+            echo "dirs<<DEPLOYED_DIRS_EOF"
+            echo "$DEPLOYED_DIRS"
+            echo DEPLOYED_DIRS_EOF
+          } >> "$GITHUB_OUTPUT"
 
       - name: Trigger deletion of stale previews
         env:
