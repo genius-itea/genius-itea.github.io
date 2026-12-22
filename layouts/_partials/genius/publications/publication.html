@@ -1,4 +1,4 @@
-<article class="publication" {{ with .Params.id }}id="{{ . }}"{{ end }}>
+<article class="publication" id="{{ .Params.id | default .File.ContentBaseName }}">
     <div class="information">
         <div class="authors">
             {{ with .Params.authors }}
