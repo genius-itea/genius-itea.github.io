@@ -27,6 +27,6 @@
   "homepage": "https://github.com/genius-itea/website#readme",
   "devDependencies": {
     "hugo-extended": "^0.172.2",
-    "sass-embedded": "^1.109.0"
+    "sass-embedded": "^2.2.0"
   }
 }
