@@ -34,6 +34,10 @@ jobs:
   run:
     name: Build and publish GitHub pages
     runs-on: ubuntu-latest
+    
+    # If we delete any branch, we do not need to rebuild the main page
+    if: github.event_name != 'delete'
+
     environment: deployment-gh-pages
     steps:
       - name: Checkout
